@@ -18,18 +18,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/neighborhoods",
   ];
 
-  const now = new Date();
-
   return [
     ...staticRoutes.map((path) => ({
       url: `${base}${path}`,
-      lastModified: now,
       changeFrequency: path === "" || path === "/listings" ? ("daily" as const) : ("weekly" as const),
       priority: path === "" ? 1 : 0.8,
     })),
     ...neighborhoods.map((n) => ({
       url: `${base}/neighborhoods/${n.slug}`,
-      lastModified: now,
       changeFrequency: "weekly" as const,
       priority: 0.7,
     })),
