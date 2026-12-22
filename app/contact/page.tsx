@@ -3,7 +3,7 @@ import { CalendlyWidget } from "@/components/calendly/CalendlyWidget";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { MapEmbed } from "@/components/sections/MapEmbed";
 import { buildPageMetadata } from "@/lib/seo";
-import { formatFullAddress, getDirectionsUrl, site } from "@/lib/site";
+import { formatFullAddress, getBookCallUrl, site } from "@/lib/site";
 import { calendlyUrl } from "@/lib/calendly";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -40,7 +40,7 @@ export default function ContactPage() {
                 <dd>{site.shortName}, REALTOR®</dd>
               </div>
               <div>
-                <dt className="font-semibold text-foreground">Address</dt>
+                <dt className="font-semibold text-foreground">Brokerage</dt>
                 <dd>{formatFullAddress()}</dd>
               </div>
               <div>
@@ -82,12 +82,12 @@ export default function ContactPage() {
                 Call
               </a>
               <a
-                href={getDirectionsUrl()}
+                href={getBookCallUrl()}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 className="rounded-md border border-border px-4 py-2 text-sm font-semibold text-foreground"
               >
-                Directions
+                Book a call
               </a>
               <a
                 href={site.googleReviewsUrl}

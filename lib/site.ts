@@ -29,10 +29,8 @@ export const site = {
   },
 
   address: {
-    streetAddress: "9406 W Lake Mead Blvd, Suite 100",
     addressLocality: "Las Vegas",
     addressRegion: "NV",
-    postalCode: "89134",
     addressCountry: "US",
   },
 
@@ -44,11 +42,6 @@ export const site = {
     friday: "09:00-18:00",
     saturday: "10:00-16:00",
     sunday: "By Appointment",
-  },
-
-  geo: {
-    latitude: 36.1941,
-    longitude: -115.2678,
   },
 
   serviceAreas: [
@@ -97,31 +90,19 @@ export function getGoogleMapsApiKey(): string {
   return process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim() || "";
 }
 
-export function getDirectionsUrl(): string {
-  const { streetAddress, addressLocality, addressRegion, postalCode } =
-    site.address;
-  const query = encodeURIComponent(
-    `${streetAddress}, ${addressLocality}, ${addressRegion} ${postalCode}`
-  );
-  return `https://www.google.com/maps/dir/?api=1&destination=${query}`;
+/** 15-minute call with Dr. Jan Duffy (replaces the old office Directions button). */
+export function getBookCallUrl(): string {
+  return "https://calendly.com/drjanduffy/15min?utm_source=opportunityzonespecialist-com&utm_medium=website&utm_campaign=book-a-call";
 }
 
 export function getOfficeMapEmbedUrl(): string {
-  const openHouses = getOpenHousesMapEmbedUrl();
-  if (openHouses) return openHouses;
-
-  const { streetAddress, addressLocality, addressRegion, postalCode } =
-    site.address;
-  const query = encodeURIComponent(
-    `${streetAddress}, ${addressLocality}, ${addressRegion} ${postalCode}`
-  );
-  return `https://www.google.com/maps/embed/v1/place?key=${getGoogleMapsApiKey()}&q=${query}`;
+  // Open-houses map only; no office street address on this site.
+  return getOpenHousesMapEmbedUrl();
 }
 
+/** No office street address on this site: show brokerage and license instead. */
 export function formatFullAddress(): string {
-  const { streetAddress, addressLocality, addressRegion, postalCode } =
-    site.address;
-  return `${streetAddress}, ${addressLocality}, ${addressRegion} ${postalCode}`;
+  return `${site.brokerage} · License ${site.license}`;
 }
 
 export function cloudinaryUrl(

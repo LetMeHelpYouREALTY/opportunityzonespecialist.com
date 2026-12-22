@@ -1,4 +1,4 @@
-import { formatFullAddress, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export function realEstateAgentSchema(pageUrl?: string) {
   return {
@@ -13,16 +13,9 @@ export function realEstateAgentSchema(pageUrl?: string) {
     priceRange: "$$",
     address: {
       "@type": "PostalAddress",
-      streetAddress: site.address.streetAddress,
       addressLocality: site.address.addressLocality,
       addressRegion: site.address.addressRegion,
-      postalCode: site.address.postalCode,
       addressCountry: site.address.addressCountry,
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: site.geo.latitude,
-      longitude: site.geo.longitude,
     },
     openingHoursSpecification: [
       {
@@ -43,7 +36,7 @@ export function realEstateAgentSchema(pageUrl?: string) {
       name,
     })),
     identifier: site.license,
-    description: `${site.shortName}, ${site.brokerage}. ${site.tagline}. Office at ${formatFullAddress()}.`,
+    description: `${site.shortName}, ${site.brokerage}. ${site.tagline}. License ${site.license}.`,
   };
 }
 

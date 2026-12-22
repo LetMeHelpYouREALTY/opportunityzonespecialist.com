@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { MapEmbed } from "@/components/sections/MapEmbed";
 import { buildPageMetadata } from "@/lib/seo";
-import { formatFullAddress, getDirectionsUrl, site } from "@/lib/site";
+import { formatFullAddress, getBookCallUrl, site } from "@/lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   title: `About ${site.shortName} | Las Vegas REALTOR®`,
@@ -47,12 +47,12 @@ export default function AboutPage() {
                 Call {site.phone.display}
               </a>
               <a
-                href={getDirectionsUrl()}
+                href={getBookCallUrl()}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 className="rounded-md border border-border px-4 py-2 text-sm font-semibold text-foreground"
               >
-                Directions
+                Book a call
               </a>
               <a
                 href={site.googleReviewsUrl}

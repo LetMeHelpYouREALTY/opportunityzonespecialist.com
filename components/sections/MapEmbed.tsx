@@ -1,4 +1,4 @@
-import { getGoogleMapsApiKey, getOfficeMapEmbedUrl, site } from "@/lib/site";
+import { getGoogleMapsApiKey, getOfficeMapEmbedUrl } from "@/lib/site";
 
 type MapEmbedProps = {
   title?: string;
@@ -16,31 +16,7 @@ export function MapEmbed({
     (!embedUrl.includes("embed/v1/place") || hasKey);
 
   if (!canEmbed) {
-    return (
-      <div
-        className={`flex min-h-[280px] items-center justify-center rounded-lg border border-border bg-card p-6 text-center text-sm text-muted-foreground ${className}`}
-      >
-        <div>
-          <p className="font-medium text-foreground">{title}</p>
-          <p className="mt-2">
-            {site.address.streetAddress}
-            <br />
-            {site.address.addressLocality}, {site.address.addressRegion}{" "}
-            {site.address.postalCode}
-          </p>
-          <a
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-              `${site.address.streetAddress}, ${site.address.addressLocality}, ${site.address.addressRegion} ${site.address.postalCode}`
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-block text-primary underline"
-          >
-            Open in Google Maps
-          </a>
-        </div>
-      </div>
-    );
+    return null;
   }
 
   return (

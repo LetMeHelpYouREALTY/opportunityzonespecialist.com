@@ -18,7 +18,7 @@ import {
 } from "@/lib/opportunity-zones";
 import { faqPageSchema } from "@/lib/schema";
 import { buildPageMetadata } from "@/lib/seo";
-import { formatFullAddress, getDirectionsUrl, site } from "@/lib/site";
+import { formatFullAddress, getBookCallUrl, site } from "@/lib/site";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Opportunity Zones in Las Vegas, NV",
@@ -436,12 +436,12 @@ export default function LasVegasNevadaOzCityPage() {
                 Call {site.phone.display}
               </a>
               <a
-                href={getDirectionsUrl()}
+                href={getBookCallUrl()}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 className="rounded-md border border-border px-4 py-2 text-sm font-semibold text-foreground"
               >
-                Directions
+                Book a call
               </a>
               <a
                 href={site.googleReviewsUrl}
