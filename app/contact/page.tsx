@@ -89,14 +89,6 @@ export default function ContactPage() {
               >
                 Book a call
               </a>
-              <a
-                href={site.googleReviewsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-md border border-border px-4 py-2 text-sm font-semibold text-foreground"
-              >
-                View Google Reviews
-              </a>
             </div>
           </div>
 
@@ -104,7 +96,7 @@ export default function ContactPage() {
             <h2 className="mb-4 text-xl font-semibold text-foreground">
               Map & open houses
             </h2>
-            <MapEmbed title="Office and open houses map" />
+            <MapEmbed title="Open houses map" />
           </div>
         </div>
       </section>

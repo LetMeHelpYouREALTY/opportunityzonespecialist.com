@@ -54,24 +54,16 @@ export default function AboutPage() {
               >
                 Book a call
               </a>
-              <a
-                href={site.googleReviewsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-md border border-border px-4 py-2 text-sm font-semibold text-foreground"
-              >
-                Google Reviews
-              </a>
             </div>
           </div>
           <div>
-            <h2 className="mb-4 text-xl font-semibold text-foreground">Office</h2>
+            <h2 className="mb-4 text-xl font-semibold text-foreground">Brokerage</h2>
             <p className="mb-4 text-sm text-muted-foreground">
               {formatFullAddress()}
               <br />
               Mon–Fri 9am–6pm · Sat 10am–4pm · Sun by appointment
             </p>
-            <MapEmbed title={`${site.shortName} office map`} />
+            <MapEmbed title="Open houses map" />
           </div>
         </div>
       </section>

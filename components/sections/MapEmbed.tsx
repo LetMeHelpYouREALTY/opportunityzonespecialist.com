@@ -6,7 +6,7 @@ type MapEmbedProps = {
 };
 
 export function MapEmbed({
-  title = "Office location",
+  title = "Open houses map",
   className = "",
 }: MapEmbedProps) {
   const embedUrl = getOfficeMapEmbedUrl();

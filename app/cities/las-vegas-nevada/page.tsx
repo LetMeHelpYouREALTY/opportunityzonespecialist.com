@@ -443,14 +443,6 @@ export default function LasVegasNevadaOzCityPage() {
               >
                 Book a call
               </a>
-              <a
-                href={site.googleReviewsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-md border border-border px-4 py-2 text-sm font-semibold text-foreground"
-              >
-                Google Reviews
-              </a>
               <Link
                 href="/listings"
                 className="rounded-md border border-border px-4 py-2 text-sm font-semibold text-foreground"
@@ -458,7 +450,7 @@ export default function LasVegasNevadaOzCityPage() {
                 MLS listings
               </Link>
             </div>
-            <MapEmbed title={`${site.shortName} office map`} />
+            <MapEmbed title="Open houses map" />
           </div>
         </div>
       </section>
